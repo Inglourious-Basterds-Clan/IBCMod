@@ -38,7 +38,8 @@ private _start = CBA_missionTime + (_groundASL distance AGLToASL positionCameraT
     _args params ["_cat", "_soundSource", "_posWorld", "_dir", "_start"];
 
     private _elapsed = CBA_missionTime - _start;
-    if (isNull _cat || {_elapsed > CAT_DURATION}) exitWith {
+    private _flightTime = _elapsed - CAT_DURATION;
+    if (isNull _cat || {_flightTime > CAT_LAUNCH_TIME}) exitWith {
         deleteVehicle _cat;
         deleteVehicle _soundSource;
         [_handle] call CBA_fnc_removePerFrameHandler;
@@ -51,6 +52,16 @@ private _start = CBA_missionTime + (_groundASL distance AGLToASL positionCameraT
         _spinTime = _spinTime + (0 max ((_elapsed min _to) - _from));
     } forEach CAT_SPIN_WINDOWS;
 
-    _cat setDir (_dir + _spinTime * CAT_SPIN_SPEED);
-    _cat setPosWorld _posWorld;
+    private _catDir = _dir + _spinTime * CAT_SPIN_SPEED;
+    _cat setDir _catDir;
+
+    if (_flightTime <= 0) exitWith {
+        _cat setPosWorld _posWorld;
+    };
+
+    // Sound is over - launch the cat head first towards the horizon (model head points to -Y)
+    private _headDir = _catDir + 180;
+    private _launchDir = vectorNormalized [sin _headDir, cos _headDir, CAT_LAUNCH_RISE];
+    private _distance = 0.5 * CAT_LAUNCH_ACCELERATION * _flightTime ^ 2;
+    _cat setPosWorld (_posWorld vectorAdd (_launchDir vectorMultiply _distance));
 }, 0, [_cat, _soundSource, _posWorld, _dir, _start]] call CBA_fnc_addPerFrameHandler;
