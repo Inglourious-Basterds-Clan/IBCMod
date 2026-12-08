@@ -6,8 +6,7 @@
  *
  * Arguments:
  * 0: Spotlight tile control that was clicked <CONTROL>
- * 1: Server address <STRING>
- * 2: Server port <NUMBER>
+ * 1: Server id, class name from CfgServers.hpp <STRING> (default: DEFAULT_SERVER)
  *
  * Return Value:
  * None
@@ -15,7 +14,16 @@
  * Public: No
  */
 
-params ["_button", "_server", ["_port", 2302]];
+params ["_button", ["_serverId", DEFAULT_SERVER, [""]]];
+
+private _cfg = CFG_SERVERS >> _serverId;
+if (!isClass _cfg) exitWith {
+    ERROR_1("Unknown server id %1",_serverId);
+};
+
+private _server = getText (_cfg >> "address");
+private _port = getNumber (_cfg >> "port");
+private _password = getText (_cfg >> "password");
 
 // if no world is loaded missionNamespace will be empty
 // copy logging function from uiNamespace
@@ -25,7 +33,7 @@ if (isNil "CBA_fnc_log") then {
 // Disable Enchanced Multiplayer Menu for compatiblity with this script
 uiNamespace setVariable ["EMM_multiplayerMenu_enabled", false];
 
-INFO_2("Auto joining to %1:%2",_server,_port);
+INFO_3("Auto joining %1 - %2:%3",_serverId,_server,_port);
 
-connectToServer [_server, _port, "bagieta"];
+connectToServer [_server, _port, _password];
 nil
