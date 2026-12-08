@@ -28,6 +28,8 @@
 // status bar on top of the panel
 #define BAR_H (4 * pixelH)
 #define COLOR_MAP_MISSING "#fdca47"
+// size of the IBC logo on a tile, relative to the tile
+#define LOGO_SCALE 0.5
 
 params ["_panel", ["_data", []]];
 _panel params ["_ctrlTile", "_ctrlGroup", "_ctrlText", "_ctrlBar"];
@@ -148,6 +150,21 @@ if !(ctrlIDC _ctrlTile in SPOTLIGHT_GROUPS) then { // only tiles moved by FUNC(l
     private _picture = ["", _mapPicture] select _online;
     if (_picture == "") then {_picture = _default};
     if (ctrlText _ctrlPicture != _picture) then {_ctrlPicture ctrlSetText _picture};
+
+    // map fills the tile, the logo is shown at LOGO_SCALE in its center
+    private _fullPos = _ctrlPicture getVariable QGVAR(picturePos);
+    if (isNil "_fullPos") then {
+        _fullPos = ctrlPosition _ctrlPicture;
+        _ctrlPicture setVariable [QGVAR(picturePos), _fullPos];
+    };
+    _fullPos params ["_picX", "_picY", "_picW", "_picH"];
+    private _scale = [1, LOGO_SCALE] select (_picture == _default);
+    _ctrlPicture ctrlSetPosition [
+        _picX + _picW * (1 - _scale) / 2,
+        _picY + _picH * (1 - _scale) / 2,
+        _picW * _scale,
+        _picH * _scale
+    ];
 
     // offline server dimmed against the black tile background
     // (fade, not text color: vanilla resets the picture color on hover)
