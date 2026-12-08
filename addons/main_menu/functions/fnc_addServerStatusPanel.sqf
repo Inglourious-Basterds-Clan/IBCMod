@@ -20,31 +20,28 @@ if (_tiles isEqualTo []) exitWith {
     WARNING("Spotlight tiles not found, server status panels not added");
 };
 
-// same panel height everywhere, the side tiles are smaller than the center one
-private _ctrlCenter = _display displayCtrl IDC_MAIN_SPOTLIGHT_GROUP_1;
-if (isNull _ctrlCenter) then {_ctrlCenter = _tiles select 0};
-private _panelH = ((ctrlPosition _ctrlCenter) select 3) / 2.4;
-
+// panels start empty, FUNC(renderServerStatus) sizes them to their text
 private _panels = _tiles apply {
     ctrlPosition _x params ["_posX", "_posY", "_posW"];
 
     private _ctrlGroup = _display ctrlCreate ["RscControlsGroupNoScrollbars", -1];
-    _ctrlGroup ctrlSetPosition [_posX, _posY - _panelH, _posW, _panelH];
+    _ctrlGroup ctrlSetPosition [_posX, _posY, _posW, 0];
     _ctrlGroup ctrlCommit 0;
 
-    // header (server name), shown through the empty first line of the body text
-    private _ctrlHeader = _display ctrlCreate ["RscStructuredText", -1, _ctrlGroup];
-    _ctrlHeader ctrlSetPosition [0, 0, _posW, _panelH];
-    _ctrlHeader ctrlEnable false;
-    _ctrlHeader ctrlCommit 0;
+    // colored by server status
+    private _ctrlBar = _display ctrlCreate ["RscText", -1, _ctrlGroup];
+    _ctrlBar ctrlSetPosition [0, 0, _posW, 0];
+    _ctrlBar ctrlEnable false;
+    _ctrlBar ctrlCommit 0;
 
+    // server name and status
     private _ctrlText = _display ctrlCreate ["RscStructuredText", -1, _ctrlGroup];
-    _ctrlText ctrlSetBackgroundColor [0, 0, 0, 0.5];
-    _ctrlText ctrlSetPosition [0, 0, _posW, _panelH];
+    _ctrlText ctrlSetBackgroundColor [0, 0, 0, 0.65];
+    _ctrlText ctrlSetPosition [0, 0, _posW, 0];
     _ctrlText ctrlEnable false;
     _ctrlText ctrlCommit 0;
 
-    [_x, _ctrlGroup, _ctrlHeader, _ctrlText]
+    [_x, _ctrlGroup, _ctrlText, _ctrlBar]
 };
 
 private _servers = "true" configClasses CFG_SERVERS;
@@ -58,8 +55,16 @@ if (isNil {uiNamespace getVariable QGVAR(statusCache)}) then {
 
 // Mouse events fire continuously while the menu is in use, requests are throttled.
 // Used instead of a spawned loop, which would not survive main menu scene changes.
-_display displayAddEventHandler ["MouseMoving", {with uiNamespace do {[] call FUNC(requestServerStatus)}}];
-_display displayAddEventHandler ["MouseHolding", {with uiNamespace do {[] call FUNC(requestServerStatus)}}];
+// Also lays the server spotlights out once vanilla created them (on the first mouse move).
+{
+    _display displayAddEventHandler [_x, {
+        params ["_display"];
+        with uiNamespace do {
+            [_display] call FUNC(layoutSpotlights);
+            [] call FUNC(requestServerStatus);
+        };
+    }];
+} forEach ["MouseMoving", "MouseHolding"];
 
 [true] call FUNC(requestServerStatus);
 

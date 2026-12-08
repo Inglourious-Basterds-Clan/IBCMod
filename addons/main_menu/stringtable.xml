@@ -17,6 +17,10 @@
             <English>MAP</English>
             <Polish>MAPA</Polish>
         </Key>
+        <Key ID="STR_IBC_Main_Menu_MapMissing">
+            <English>Map not installed</English>
+            <Polish>Brak mapy</Polish>
+        </Key>
         <Key ID="STR_IBC_Main_Menu_Mission">
             <English>MISSION</English>
             <Polish>MISJA</Polish>

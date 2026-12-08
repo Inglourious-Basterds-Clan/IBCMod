@@ -55,7 +55,7 @@ private _current = _matched apply {
 
 if (_current isNotEqualTo _previous) then {
     {
-        _x params ["_ctrlTile", "_ctrlGroup", "_ctrlHeader", "_ctrlText"];
+        _x params ["_ctrlTile", "_ctrlGroup", "_ctrlText"];
         private _id = _current select _forEachIndex;
 
         INFO_4("Spotlight tile %1 (shown: %2, titles: %3) -> server '%4'",ctrlIDC _ctrlTile,ctrlShown _ctrlTile,_titles select _forEachIndex,_id);
@@ -63,8 +63,8 @@ if (_current isNotEqualTo _previous) then {
         if (_id != (_previous param [_forEachIndex, "?"])) then {
             private _nameIndex = _ids find _id;
             _ctrlGroup ctrlShow (_nameIndex != -1);
-            _ctrlHeader ctrlSetStructuredText parseText format ["<t align='center'>%1</t>", toUpper ([_names param [_nameIndex, ""], ""] select (_nameIndex < 0))];
-            [_ctrlText, _cache getOrDefault [_id, []]] call FUNC(renderServerStatus);
+            _ctrlText setVariable [QGVAR(serverName), [_names param [_nameIndex, ""], ""] select (_nameIndex < 0)];
+            [_x, _cache getOrDefault [_id, []]] call FUNC(renderServerStatus);
         };
     } forEach _panels;
 

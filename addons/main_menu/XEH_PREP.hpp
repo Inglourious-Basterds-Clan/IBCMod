@@ -1,6 +1,7 @@
 PREP(addMultiplayerButtonsLogic);
 PREP(addServerStatusPanel);
 PREP(join);
+PREP(layoutSpotlights);
 PREP(renderServerStatus);
 PREP(requestServerStatus);
 PREP(resolveServerPanels);

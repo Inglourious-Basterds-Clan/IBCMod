@@ -27,7 +27,7 @@ if (_status == "Offline") then {
 private _panels = uiNamespace getVariable [QGVAR(statusPanels), []];
 {
     if (_x == _serverId) then {
-        [(_panels select _forEachIndex) select 3, _data] call FUNC(renderServerStatus);
+        [_panels select _forEachIndex, _data] call FUNC(renderServerStatus);
     };
 } forEach (uiNamespace getVariable [QGVAR(panelServers), []]);
 
