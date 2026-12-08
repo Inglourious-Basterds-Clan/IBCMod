@@ -45,3 +45,18 @@
 #define IDC_SERVERSTATUS_LOGIN 1003
 #define IDC_SERVERSTATUS_MISSIONS 1004
 #define IDC_MSGBOX_TEXT 1005
+
+// Server list lives in CfgServers.hpp
+#define CFG_SERVERS (configFile >> QGVAR(servers))
+#define DEFAULT_SERVER "server1"
+
+// Seconds between server status queries
+#define SERVER_STATUS_INTERVAL 30
+
+// Spotlight tiles of RscDisplayMain (defineResinclDesign.inc)
+#define IDC_MAIN_SPOTLIGHT_GROUP_1 1020
+#define IDC_MAIN_SPOTLIGHT_GROUP_2 1021
+#define IDC_MAIN_SPOTLIGHT_GROUP_3 1022
+#define IDC_MAIN_SPOTLIGHT_ACTION 1027
+#define IDC_MAIN_SPOTLIGHT_TEXT 1028
+#define SPOTLIGHT_GROUPS [IDC_MAIN_SPOTLIGHT_GROUP_1, IDC_MAIN_SPOTLIGHT_GROUP_2, IDC_MAIN_SPOTLIGHT_GROUP_3]
