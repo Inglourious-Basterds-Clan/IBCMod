@@ -31,7 +31,7 @@ _holder disableCollisionWith _chute;
 _holder setPos (_chute modelToWorld [0, 1, -1]);
 _holder setVelocity velocity _chute;
 
-private _rope = ropeCreate [
+ropeCreate [
     _ropeTop, [0,0,0],
     _holder, [0.1,-0.2,-0.55],
     5

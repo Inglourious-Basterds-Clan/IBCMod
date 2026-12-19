@@ -9,6 +9,22 @@
             <English>IBC - One life</English>
             <Polish>IBC - Jedno życie</Polish>
         </Key>
+        <Key ID="STR_IBC_Respawn_Enabled">
+            <English>Enable respawn</English>
+            <Polish>Włącz odrodzenie</Polish>
+        </Key>
+        <Key ID="STR_IBC_Respawn_Enabled_Description">
+            <English>Controls whether players can respawn.</English>
+            <Polish>Pozwala kontrolować czy gracze mogą się odradzać.</Polish>
+        </Key>
+        <Key ID="STR_IBC_Respawn_Time">
+            <English>Respawn delay</English>
+            <Polish>Czas odrodzenia</Polish>
+        </Key>
+        <Key ID="STR_IBC_Respawn_Time_Description">
+            <English>Time in seconds players have to wait before respawning.</English>
+            <Polish>Czas w sekundach, który gracze muszą odczekać przed odrodzeniem.</Polish>
+        </Key>
         <Container name="Modules">
             <Key ID="STR_IBC_Respawn_ModuleRespawn_Attribute_ApplyTo_DisplayName">
                 <English>Apply to</English>

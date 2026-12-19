@@ -25,7 +25,7 @@ uiNamespace setVariable [QGVAR(nextStatusRequest), diag_tickTime + SERVER_STATUS
 if (missionNamespace getVariable [QGVAR(statusEH), -1] == -1) then {
     private _id = addMissionEventHandler ["ExtensionCallback", {
         params ["_name", "_function", "_data"];
-        if (_name != EXT || {_function != "server_status"}) exitWith {};
+        if (_name != EXT || _function != "server_status") exitWith {};
 
         // no world loaded = empty missionNamespace, functions live in uiNamespace
         with uiNamespace do {

@@ -17,8 +17,6 @@
 
 params [["_unit", ACE_player]];
 
-private _weaponsText = "";
-
 // forEach primary Weapon + attachments
 private _primaryWeaponText = "";
 
@@ -120,7 +118,7 @@ if (handgunWeapon _unit != "") then {
     _handgunWeaponText = _handgunWeaponArr joinString "";
 };
 
-_weaponsText = [_primaryWeaponText, _secondaryWeaponText, _handgunWeaponText] joinString "";
+private _weaponsText = [_primaryWeaponText, _secondaryWeaponText, _handgunWeaponText] joinString "";
 
 // return
 _weaponsText

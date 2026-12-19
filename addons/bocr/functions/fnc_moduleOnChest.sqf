@@ -26,7 +26,7 @@ private _units = [];
      _units pushBackUnique _x;
 } forEach _syncedUnits;
 
-_null = [_units,_backpackClass,_delay] spawn {
+[_units,_backpackClass,_delay] spawn {
      params ["_units","_backpackClass","_delay"];
      sleep _delay;
      {

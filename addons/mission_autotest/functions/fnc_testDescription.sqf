@@ -21,7 +21,7 @@ if (_value == "") then {
 };
 
 //@todo check if second value is part of vanilla
-private _picture = [PASS_PICTURE, ERROR_PICTURE] select (_value == "" || {_value == "*** Insert mission description here. ***"});
+private _picture = [PASS_PICTURE, ERROR_PICTURE] select (_value == "" || _value == "*** Insert mission description here. ***");
 
 (_this controlsGroupCtrl CTRL_VALUE) ctrlSetText _value;
 (_this controlsGroupCtrl CTRL_PICTURE) ctrlSetText _picture;

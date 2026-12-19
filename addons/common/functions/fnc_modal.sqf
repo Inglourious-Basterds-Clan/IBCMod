@@ -100,7 +100,7 @@ private _composition = [];
     ];
     _color = [_r, _g, _b, _a] call BIS_fnc_colorRGBAtoHTML;
 
-    private _alignment = switch (_alignment) do {
+    private _align = switch (_alignment) do {
         case 0: {"left"};
         case 1: {"center"};
         case 2: {"right"};
@@ -112,9 +112,9 @@ private _composition = [];
 
     private _isImage = toLower _text select [count _text - 4] in [".paa", ".jpg"];
     if (_isImage) then {
-        _composition pushBack parseText format ["<img align='%4' size='%2' color='%3' image='%1'/>", _text, _size, _color, _alignment];
+        _composition pushBack parseText format ["<img align='%4' size='%2' color='%3' image='%1'/>", _text, _size, _color, _align];
     } else {
-        _composition pushBack parseText format ["<t align='%4' size='%2' color='%3'>%1</t>", _text, _size, _color, _alignment];
+        _composition pushBack parseText format ["<t align='%4' size='%2' color='%3'>%1</t>", _text, _size, _color, _align];
     };
 
 } forEach _content;

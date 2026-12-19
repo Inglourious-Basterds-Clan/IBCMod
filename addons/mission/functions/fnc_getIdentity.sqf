@@ -17,8 +17,6 @@
 
 params [["_unit", ACE_player]];
 
-private _arr = [];
-
 private _rank = rank _unit;
 private _name = [" ", name _unit] joinString "";
 private _role = if (roleDescription _unit != "") then [{roleDescription _unit}, {getText (configOf _unit >> "displayName")}];
@@ -51,6 +49,6 @@ private _rankImage = switch (_rank) do {
     case "GENERAL": { "\A3\Ui_f\data\GUI\Cfg\Ranks\general_gs.paa" };
 };
 
-_arr = [_rank, _rankImage, _name, _role, _weight];
+private _arr = [_rank, _rankImage, _name, _role, _weight];
 
 _arr

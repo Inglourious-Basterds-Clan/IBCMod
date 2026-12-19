@@ -17,7 +17,7 @@
 
 private _value = getMissionConfigValue ["respawnDelay", 0];
 
-if (_value < RESPAWN_DELAY_MIN_RECOMMENDED || {_value > RESPAWN_DELAY_MAX_RECOMMENDED}) then {
+if (_value < RESPAWN_DELAY_MIN_RECOMMENDED || _value > RESPAWN_DELAY_MAX_RECOMMENDED) then {
     (_this controlsGroupCtrl CTRL_VALUE) ctrlSetText (format ["%1 (%2: %3 - %4)", _value, localize LSTRING(ShouldBe), RESPAWN_DELAY_MIN_RECOMMENDED, RESPAWN_DELAY_MAX_RECOMMENDED]);
 
     if (_value < RESPAWN_DELAY_MIN_RECOMMENDED) then {

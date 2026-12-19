@@ -19,8 +19,8 @@ params ["_unit","_anim"];
 
 if (isNil "_unit") exitWith {["No proper argument(s) given."] call BIS_fnc_error};
 
-_chestpack = [_unit] call FUNC(chestpackContainer);
-_chestpackClass = [_unit] call FUNC(chestpack);
+private _chestpack = [_unit] call FUNC(chestpackContainer);
+private _chestpackClass = [_unit] call FUNC(chestpack);
 
 //freefall
 if ((animationState _unit) find "halofreefall_" isEqualTo 0) then {
