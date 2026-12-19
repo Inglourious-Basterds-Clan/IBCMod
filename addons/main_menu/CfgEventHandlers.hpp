@@ -11,6 +11,11 @@ class Extended_PreInit_EventHandlers {
 };
 
 class Extended_DisplayLoad_EventHandlers {
+    class RscDisplayMain {
+        ADDON = QUOTE(with uiNamespace do {\
+            [_this select 0] call FUNC(addServerStatusPanel);\
+        });
+    };
     class RscDisplayRemoteMissions {
         ADDON = QUOTE(with uiNamespace do {\
             ARR_2([_this select 0,'RscDisplayRemoteMissions']) call COMPILE_FILE(XEH_multiplayerDisplay);\

@@ -9,13 +9,50 @@
             <English>Admin Logout</English>
             <Polish>Admin Wyloguj</Polish>
         </Key>
+        <Key ID="STR_IBC_Main_Menu_Loading">
+            <English>Loading...</English>
+            <Polish>Wczytywanie...</Polish>
+        </Key>
+        <Key ID="STR_IBC_Main_Menu_Map">
+            <English>MAP</English>
+            <Polish>MAPA</Polish>
+        </Key>
+        <Key ID="STR_IBC_Main_Menu_MapMissing">
+            <English>Map not installed</English>
+            <Polish>Brak mapy</Polish>
+        </Key>
+        <Key ID="STR_IBC_Main_Menu_Mission">
+            <English>MISSION</English>
+            <Polish>MISJA</Polish>
+        </Key>
         <Key ID="STR_IBC_Main_Menu_Missions">
             <English>Missions</English>
             <Polish>Misje</Polish>
         </Key>
+        <Key ID="STR_IBC_Main_Menu_Offline">
+            <English>Offline</English>
+            <Polish>Offline</Polish>
+        </Key>
+        <Key ID="STR_IBC_Main_Menu_Online">
+            <English>Online</English>
+            <Polish>Online</Polish>
+        </Key>
         <Key ID="STR_IBC_Main_Menu_PasswordPlaceholder">
             <English>Password</English>
             <Polish>Hasło</Polish>
+        </Key>
+        <Key ID="STR_IBC_Main_Menu_Players">
+            <English>PLAYERS</English>
+            <Polish>GRACZE</Polish>
+        </Key>
+        <Key ID="STR_IBC_Main_Menu_Server1_Name">
+            <English>IBC #1</English>
+        </Key>
+        <Key ID="STR_IBC_Main_Menu_Server2_Name">
+            <English>IBC #2</English>
+        </Key>
+        <Key ID="STR_IBC_Main_Menu_Server3_Name">
+            <English>IBC #3</English>
         </Key>
         <Key ID="STR_IBC_Main_Menu_ServerStatus_Connected">
             <English>Connected to server</English>
@@ -43,6 +80,42 @@
         <Key ID="STR_IBC_Main_Menu_SpotlightJoin">
             <English>Join</English>
             <Polish>Dołącz</Polish>
+        </Key>
+        <Key ID="STR_IBC_Main_Menu_State_Aborted">
+            <English>Mission aborted</English>
+            <Polish>Misja przerwana</Polish>
+        </Key>
+        <Key ID="STR_IBC_Main_Menu_State_Briefing">
+            <English>Briefing</English>
+            <Polish>Odprawa</Polish>
+        </Key>
+        <Key ID="STR_IBC_Main_Menu_State_Debriefing">
+            <English>Debriefing</English>
+            <Polish>Podsumowanie</Polish>
+        </Key>
+        <Key ID="STR_IBC_Main_Menu_State_Editing">
+            <English>Editing</English>
+            <Polish>Edycja</Polish>
+        </Key>
+        <Key ID="STR_IBC_Main_Menu_State_Loading">
+            <English>Loading</English>
+            <Polish>Wczytywanie</Polish>
+        </Key>
+        <Key ID="STR_IBC_Main_Menu_State_Playing">
+            <English>In progress</English>
+            <Polish>W trakcie</Polish>
+        </Key>
+        <Key ID="STR_IBC_Main_Menu_State_Roles">
+            <English>Role selection</English>
+            <Polish>Wybór ról</Polish>
+        </Key>
+        <Key ID="STR_IBC_Main_Menu_State_Waiting">
+            <English>Waiting for mission</English>
+            <Polish>Oczekiwanie na misję</Polish>
+        </Key>
+        <Key ID="STR_IBC_Main_Menu_Status">
+            <English>STATUS</English>
+            <Polish>STATUS</Polish>
         </Key>
     </Package>
 </Project>

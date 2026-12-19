@@ -16,6 +16,7 @@ class CfgPatches {
 };
 
 #include "CfgEventHandlers.hpp"
+#include "CfgServers.hpp"
 #include "CfgMainMenuSpotlight.hpp"
 #include "CfgMenus.hpp"
 #include "gui.hpp"

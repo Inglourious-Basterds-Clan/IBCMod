@@ -1,12 +1,22 @@
 class CfgMainMenuSpotlight {
 
+    // one tile per server from CfgServers.hpp, actionText must match the server name
+    // (the status panels use it to find which tile shows which server)
     class GVAR(server1) {
         text = CSTRING(SpotlightJoin);
         textIsQuote = 0;
         picture = QUOTE(\z\ibc\addons\main\ui\ibc_logo.paa);
-        action = QUOTE(ARR_3([_this,'94.130.68.96',2302]) call (uiNamespace getVariable QQFUNC(join)));
-        actionText = CSTRING(SpotlightHeader);
+        action = QUOTE([ARR_2(_this,'server1')] call (uiNamespace getVariable QQFUNC(join)));
+        actionText = CSTRING(Server1_Name);
         condition = QUOTE(true);
+    };
+    class GVAR(server2): GVAR(server1) {
+        action = QUOTE([ARR_2(_this,'server2')] call (uiNamespace getVariable QQFUNC(join)));
+        actionText = CSTRING(Server2_Name);
+    };
+    class GVAR(server3): GVAR(server1) {
+        action = QUOTE([ARR_2(_this,'server3')] call (uiNamespace getVariable QQFUNC(join)));
+        actionText = CSTRING(Server3_Name);
     };
 
     delete ApexProtocol;
