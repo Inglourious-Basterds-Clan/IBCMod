@@ -24,7 +24,7 @@ if (!isNumber _config) then {
 
 private _playerCount = count playableUnits;
 
-if (_value >= 0 && {_value <= _playerCount}) then {
+if (_value >= 0 && _value <= _playerCount) then {
     (_this controlsGroupCtrl CTRL_VALUE) ctrlSetText (str _value);
     (_this controlsGroupCtrl CTRL_PICTURE) ctrlSetText PASS_PICTURE;
 } else {

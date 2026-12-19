@@ -22,7 +22,6 @@ private _units = [];
 
 private _diaryGroup = _unit getVariable [QGVAR(diaryGroup), false];
 private _diaryORBAT = _unit getVariable [QGVAR(diaryORBAT), false];
-private _unitsRecords = _unit getVariable [QGVAR(unitsRecords), false];
 
 // this loop for Group
 private _grpStr = [

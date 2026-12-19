@@ -74,7 +74,6 @@ private _fnc_countInvertory = {
 // end of inline funcs
 
 //forEach eq
-private _equipmentText = "";
 private _equipmentArr = [];
 _equipmentArr pushBack ([
     '<font color="#757575" face="RobotoCondensed">',
@@ -150,7 +149,7 @@ if (_details) then {
     };
 };
 
-_equipmentText = _equipmentArr joinString "";
+private _equipmentText = _equipmentArr joinString "";
 
 // return
 _equipmentText

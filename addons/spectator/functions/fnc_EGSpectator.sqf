@@ -39,7 +39,6 @@ scriptName "BIS_fnc_EGSpectator";
 
 // Parameters
 private _mode   = _this param [0, "", [""]];
-private _params = _this param [1, [], [[]]];
 
 if (_mode != "GetTargetEntities" && _mode != "GetTargetGroups") exitWith {
     private _return = _this call BIS_fnc_EGSpectatorCore;
@@ -116,7 +115,7 @@ switch (_mode) do
         // Side and number of units filter
         {
             // Added '|| { _x in _whitelist || { units _x findIf {_x in _whitelist} != -1 }}'
-            if ((_whitelistEmpty || { side _x in _whitelist || { _x in _whitelist || { units _x findIf {_x in _whitelist} != -1 }}}) && {{!(_x isKindOf SPECTATOR_CLASS)} count units _x > 0 }) then
+            if ((_whitelistEmpty || { side _x in _whitelist || { _x in _whitelist || { units _x findIf {_x in _whitelist} != -1 }}}) && {(units _x) findIf {!(_x isKindOf SPECTATOR_CLASS)} != -1}) then
             {
                 _validGroups pushBack _x;
             };

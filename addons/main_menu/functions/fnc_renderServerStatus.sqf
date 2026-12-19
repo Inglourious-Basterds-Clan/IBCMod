@@ -72,14 +72,14 @@ private _statusText = switch (_status) do {
 };
 
 // no mission is running while the server waits in mission selection
-private _missionText = ["-", _mission] select (_online && {_mission != ""} && {!(_stateNumber in [0, 1])});
+private _missionText = ["-", _mission] select (_online && _mission != "" && {!(_stateNumber in [0, 1])});
 private _playersText = ["-", format ["%1/%2", _players, _playersMax]] select _online;
-private _mapText = ["-", _map] select (_online && {_map != ""});
+private _mapText = ["-", _map] select (_online && _map != "");
 
 // map set by the server, missing when this client does not have it (Zeus ops often add one)
 private _mapPicture = "";
 private _mapMissing = false;
-if (_online && {_map != ""}) then {
+if (_online && _map != "") then {
     private _cfgWorld = configFile >> "CfgWorlds" >> _map;
     _mapMissing = !isClass _cfgWorld;
     _mapPicture = getText (_cfgWorld >> "pictureMap");

@@ -8,10 +8,10 @@ class CfgVehicles{
         class EventHandlers: EventHandlers {
             class RHS_EventHandlers {
                 init = "";
-                postInit = "_this call rhs_fnc_reapplyTextures";
+                postInit = "call rhs_fnc_reapplyTextures";
                 deleted = "";
                 killed = "";
-                engine = "_this call rhs_fnc_engineCheckDamage";
+                engine = "call rhs_fnc_engineCheckDamage";
             };
         };
     };
@@ -24,10 +24,10 @@ class CfgVehicles{
         class EventHandlers:EventHandlers {
             class RHS_EventHandlers {
                 init = "";
-                postInit = "_this call rhs_fnc_reapplyTextures";
+                postInit = "call rhs_fnc_reapplyTextures";
                 deleted = "";
                 killed = "";
-                engine = "_this call rhs_fnc_engineCheckDamage";
+                engine = "call rhs_fnc_engineCheckDamage";
             };
         };
     };

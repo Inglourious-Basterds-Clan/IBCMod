@@ -39,7 +39,7 @@ private _start = CBA_missionTime + (_groundASL distance AGLToASL positionCameraT
 
     private _elapsed = CBA_missionTime - _start;
     private _flightTime = _elapsed - CAT_DURATION;
-    if (isNull _cat || {_flightTime > CAT_LAUNCH_TIME}) exitWith {
+    if (isNull _cat || _flightTime > CAT_LAUNCH_TIME) exitWith {
         deleteVehicle _cat;
         deleteVehicle _soundSource;
         [_handle] call CBA_fnc_removePerFrameHandler;

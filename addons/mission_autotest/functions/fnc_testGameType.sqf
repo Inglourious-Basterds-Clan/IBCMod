@@ -23,7 +23,7 @@ if (_value == "") then {
 
 (_this controlsGroupCtrl CTRL_VALUE) ctrlSetText _value;
 
-if (_value == "" || {_value == "Unknown"}) then {
+if (_value == "" || _value == "Unknown") then {
     (_this controlsGroupCtrl CTRL_PICTURE) ctrlSetText ERROR_PICTURE;
 } else {
     if (_value != "COOP") then {
