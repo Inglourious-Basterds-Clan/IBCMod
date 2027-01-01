@@ -4,10 +4,11 @@ class CfgPatches {
     class ADDON {
         name = QUOTE(COMPONENT);
         units[] = {};
-        weapons[] = {};
+        weapons[] = {QGVAR(CagCap)};
         requiredVersion = REQUIRED_VERSION;
         requiredAddons[] = {
-            "ibc_main"
+            "ibc_main",
+            "A3_Characters_F"
         };
         author = "MiszczuZPolski";
         VERSION_CONFIG;
@@ -15,3 +16,4 @@ class CfgPatches {
 };
 
 #include "CfgUnitInsignia.hpp"
+#include "CfgWeapons.hpp"

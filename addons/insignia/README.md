@@ -1,6 +1,6 @@
 ## Insignia
 
-Adds insignias
+Adds insignias and the "Make Cag Great Again" cap (`ibc_insignia_CagCap`)
 
 ## Authors
 
