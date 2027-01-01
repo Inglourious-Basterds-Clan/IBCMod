@@ -6,7 +6,7 @@ class CfgWeapons {
         displayName = CSTRING(Fighter);
         picture = QPATHTOF(data\fighter_icon_ca.paa);
         hiddenSelectionsTextures[] = {QPATHTOF(data\fighter_co.paa)};
-        // Vanilla material without the two clips on the forehead, they cut through the name
+        // Vanilla material with matt paint and without the two clips on the forehead, they cut through the name
         hiddenSelectionsMaterials[] = {QPATHTOF(data\fighter.rvmat)};
     };
 
@@ -17,5 +17,7 @@ class CfgWeapons {
         displayName = CSTRING(HGU);
         picture = QPATHTOF(data\hgu_icon_ca.paa);
         hiddenSelectionsTextures[] = {QPATHTOF(data\hgu_co.paa)};
+        // Vanilla material with matt paint instead of gloss
+        hiddenSelectionsMaterials[] = {QPATHTOF(data\hgu.rvmat)};
     };
 };
