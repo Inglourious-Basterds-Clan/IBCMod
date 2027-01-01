@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="IBC">
+    <Package name="Helmet">
+        <Key ID="STR_IBC_Helmet_Fighter">
+            <English>Fighter Pilot Helmet (kolmipilot)</English>
+            <Polish>Hełm pilota myśliwca (kolmipilot)</Polish>
+        </Key>
+        <Key ID="STR_IBC_Helmet_HGU">
+            <English>Heli Pilot Helmet HGU (kolmipilot)</English>
+            <Polish>Hełm pilota śmigłowca HGU (kolmipilot)</Polish>
+        </Key>
+    </Package>
+</Project>

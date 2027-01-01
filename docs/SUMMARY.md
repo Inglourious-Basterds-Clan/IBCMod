@@ -12,6 +12,7 @@
 * [Compat RHS](addons/compat_rhs/README.md)
 * [Compat USP](addons/compat_usp/README.md)
 * [Forestry](addons/forestry/README.md)
+* [Helmet](addons/helmet/README.md)
 * [Insignia](addons/insignia/README.md)
 * [Mission Autotest](addons/mission_autotest/README.md)
 * [No 40mm Smoke Bounce](addons/no_40mm_smoke_bounce/README.md)
